@@ -3,6 +3,10 @@
 Usage : python -m src.train
 """
 
+import argparse
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
 import joblib
 import pandas as pd
 
@@ -52,10 +56,27 @@ def robustness(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).set_index("séparation").round(3)
 
 
-def main() -> None:
+def save_model(model) -> None:
+    MODELS_DIR.mkdir(exist_ok=True)
+    with NamedTemporaryFile(dir=MODELS_DIR, suffix=".joblib.tmp", delete=False) as handle:
+        temporary_path = Path(handle.name)
+    try:
+        joblib.dump(model, temporary_path, compress=3)
+        temporary_path.replace(MODELS_DIR / "best_model.joblib")
+    finally:
+        temporary_path.unlink(missing_ok=True)
+
+
+def main(*, model_only: bool = False) -> None:
     df = add_features(pd.read_parquet(PROCESSED_DIR / "listings_clean.parquet"))
     train, test = split_by_group(df)
     print(f"train : {len(train)} lignes, test : {len(test)} lignes")
+    if model_only:
+        model = MODELS[BEST]().fit(train, train["price"])
+        save_model(model)
+        metrics = score(test["price"], model.predict(test))
+        print(f"{BEST} : MAE = {metrics['MAE (EUR)']:.1f} EUR")
+        return
 
     results, predictions = {}, test[["id", "city", "price"]].copy()
     median = train.groupby("city")["price"].median()
@@ -69,8 +90,7 @@ def main() -> None:
         results[name] = score(test["price"], predictions[name])
         print(f"{name:32} MAE = {results[name]['MAE (EUR)']:.1f} EUR", flush=True)
         if name == BEST:
-            MODELS_DIR.mkdir(exist_ok=True)
-            joblib.dump(model, MODELS_DIR / "best_model.joblib", compress=3)
+            save_model(model)
 
     REPORTS_DIR.mkdir(exist_ok=True)
     pd.DataFrame(results).T.round(3).rename_axis("modèle").to_csv(REPORTS_DIR / "results.csv")
@@ -80,4 +100,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model-only", action="store_true", help="Entraîne uniquement LightGBM pour l’application.")
+    main(model_only=parser.parse_args().model_only)

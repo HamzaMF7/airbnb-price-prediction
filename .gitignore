@@ -1,6 +1,7 @@
-# Données et modèles : régénérés par les commandes du README
+# Données et fichiers de modèle générés localement
 data/
-models/
+models/*
+!models/best_model.joblib
 /listings.csv
 /listings.csv.gz
 
