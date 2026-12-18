@@ -1,5 +1,7 @@
 # Prédire le prix d'un logement Airbnb
 
+**Membres du groupe :** Aya BOUDAD, Monica RADIFERA RASAMOELIJAONA, Hamza MAEROF
+
 Projet IA : estimer un prix par nuit aussi proche que possible de celui affiché sur Airbnb, à **Bordeaux, Lyon, Paris et au Pays basque**.
 
 ## Résultat
