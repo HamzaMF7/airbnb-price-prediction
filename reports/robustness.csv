@@ -1,0 +1,4 @@
+séparation,MAE (EUR),Erreur médiane (EUR),Erreur relative moyenne (%),À moins de 20 % (%),R²
+Ligne par ligne (fuite),49.333,24.319,19.077,63.854,0.801
+Par logement (retenu),55.669,26.965,21.57,58.961,0.735
+Par hôte (plus sévère),59.482,29.615,23.274,56.16,0.73

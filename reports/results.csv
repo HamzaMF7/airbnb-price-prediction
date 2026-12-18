@@ -1,0 +1,7 @@
+modèle,MAE (EUR),Erreur médiane (EUR),Erreur relative moyenne (%),À moins de 20 % (%),R²
+Prix médian de la ville,123.92,70.0,58.183,25.671,-0.016
+Régression linéaire simple,115.876,78.957,67.332,24.989,0.28
+Régression linéaire multiple,115.465,78.514,67.146,25.164,0.286
+Régression linéaire complète,77.622,40.53,32.883,43.443,0.488
+Random Forest,61.437,29.976,23.863,53.915,0.681
+Gradient boosting (LightGBM),55.669,26.965,21.57,58.961,0.735

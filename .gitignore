@@ -1,0 +1,15 @@
+# Données et modèles : régénérés par les commandes du README
+data/
+models/
+/listings.csv
+/listings.csv.gz
+
+# Environnement et caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Non publiés
+presentation/
+/projet AirBnB.pdf
